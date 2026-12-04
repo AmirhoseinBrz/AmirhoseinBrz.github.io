@@ -61,8 +61,16 @@ h2{position:sticky;top:0;z-index:2;margin:0 -20px 14px;padding:14px 20px;backgro
 .bgm{display:block;position:absolute;left:0;top:0;width:100%;height:420px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 22%,transparent 52%);mask-image:linear-gradient(to bottom,#000 0%,#000 22%,transparent 52%)}
 footer{padding:24px 0 max(40px,env(safe-area-inset-bottom));border-top:1px solid #E5E4DF}
 }
-@media (min-width:1024px){footer{margin-top:24px}}
-@media (prefers-reduced-motion:reduce){.dw{animation:none;stroke-dashoffset:0}.ta,.tb,.br{animation:none}.rv{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}.nv span{transition:none}}
+@media (min-width:1024px){
+main{padding:0;gap:0}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0;scroll-margin-top:0}
+#contact footer{margin-top:72px}
+.js section>*{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js section>*:nth-child(2){transition-delay:.08s}.js section>*:nth-child(3){transition-delay:.16s}.js section>*:nth-child(4){transition-delay:.24s}
+.js section:not(.act)>*{opacity:0;transform:translateY(20px)}
+}
+@media (max-width:1023px){#contact footer{margin-top:56px}}
+@media (prefers-reduced-motion:reduce){.dw{animation:none;stroke-dashoffset:0}.ta,.tb,.br{animation:none}.rv{animation:none;opacity:1;transform:none}.js section>*{transition:none!important;opacity:1!important;transform:none!important}html{scroll-behavior:auto}.nv span{transition:none}}
 </style>
 </head>
 <body>
@@ -169,7 +177,7 @@ footer{padding:24px 0 max(40px,env(safe-area-inset-bottom));border-top:1px solid
 </div>
 </header>
 <main>
-<section id="about" class="rv" style="animation-delay:.5s">
+<section id="about">
 <h2>About</h2>
 <div class="copy">
 <p>I studied <b>computer engineering</b> at Islamic Azad University and wrote my first lines of code in 2020. In 2022 I built my <b>first backend service</b>, and I've been building backends with <b>Node.js</b> ever since.</p>
@@ -177,25 +185,56 @@ footer{padding:24px 0 max(40px,env(safe-area-inset-bottom));border-top:1px solid
 <p>What I enjoy most is a hard problem with no obvious answer yet, and the learning that comes with solving it.</p>
 </div>
 </section>
-<section id="stack" class="rv" style="animation-delay:.65s">
+<section id="stack">
 <h2>Stack</h2>
 <div class="copy"><p>The tools I reach for most often:</p></div>
 <div class="pills"><span class="pill">Node.js</span><span class="pill">TypeScript</span><span class="pill">NestJS</span><span class="pill">Express</span><span class="pill">MongoDB</span><span class="pill">React</span><span class="pill">Next.js</span></div>
 </section>
-<section id="contact" class="rv" style="animation-delay:.8s">
+<section id="contact">
 <h2>Contact</h2>
 <div class="copy"><p>Email is the best way to reach me: <a href="mailto:amirhossein.br.sir@gmail.com">amirhossein.br.sir@gmail.com</a>. I'm happy to talk about <b>backend work</b> or <b>system design</b>.</p></div>
-</section>
 <footer>© 2026 Amirhossein Barzanoni</footer>
+</section>
 </main>
 </div>
 <script>
 (function(){
+var d=document.documentElement;
+var secs=[].slice.call(document.querySelectorAll('main section'));
 var links=[].slice.call(document.querySelectorAll('.nv'));
-if(!('IntersectionObserver' in window)||!links.length)return;
+if(!('IntersectionObserver' in window)){secs.forEach(function(x){x.classList.add('act');});return;}
+d.classList.add('js');
 var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'-35% 0px -55% 0px'});
-['about','stack','contact'].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(e.isIntersecting){
+  e.target.classList.add('act');
+  links.forEach(function(l){l.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');
+ }
+});},{rootMargin:'-40% 0px -40% 0px'});
+secs.forEach(function(x){io.observe(x);});
+var mq=window.matchMedia('(min-width:1024px)'),rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+var lock=false;
+function cur(){var y=window.scrollY,best=0,bd=1e9;secs.forEach(function(x,i){var dd=Math.abs(x.offsetTop-y);if(dd<bd){bd=dd;best=i;}});return best;}
+function go(dir){
+ var i=cur(),n=Math.max(0,Math.min(secs.length-1,i+dir));
+ if(n===i){var t=dir>0?secs[n].offsetTop+secs[n].offsetHeight-window.innerHeight:secs[n].offsetTop;if(Math.abs(window.scrollY-t)<4)return;window.scrollTo({top:t,behavior:'smooth'});}
+ else window.scrollTo({top:secs[n].offsetTop,behavior:rm.matches?'auto':'smooth'});
+ lock=true;setTimeout(function(){lock=false;},950);
+}
+window.addEventListener('wheel',function(e){
+ if(!mq.matches||e.ctrlKey)return;
+ if(Math.abs(e.deltaY)<6)return;
+ e.preventDefault();
+ if(!lock)go(e.deltaY>0?1:-1);
+},{passive:false});
+window.addEventListener('keydown',function(e){
+ if(!mq.matches)return;
+ var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+ var k=e.key;
+ if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();if(!lock)go(1);}
+ else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();if(!lock)go(-1);}
+});
 })();
 </script>
 </body>
