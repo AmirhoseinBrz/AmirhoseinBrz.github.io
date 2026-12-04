@@ -65,9 +65,10 @@ footer{padding:24px 0 max(40px,env(safe-area-inset-bottom));border-top:1px solid
 main{padding:0;gap:0}
 section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0;scroll-margin-top:0}
 #contact footer{margin-top:72px}
-.js section>*{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js section>*{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .js section>*:nth-child(2){transition-delay:.08s}.js section>*:nth-child(3){transition-delay:.16s}.js section>*:nth-child(4){transition-delay:.24s}
-.js section:not(.act)>*{opacity:0;transform:translateY(20px)}
+.js section:not(.act)>*{opacity:0;transform:translateY(24px);transition-delay:0s!important}
+.js section.past:not(.act)>*{transform:translateY(-24px)}
 }
 @media (max-width:1023px){#contact footer{margin-top:56px}}
 @media (prefers-reduced-motion:reduce){.dw{animation:none;stroke-dashoffset:0}.ta,.tb,.br{animation:none}.rv{animation:none;opacity:1;transform:none}.js section>*{transition:none!important;opacity:1!important;transform:none!important}html{scroll-behavior:auto}.nv span{transition:none}}
@@ -207,7 +208,8 @@ d.classList.add('js');
 var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
  if(e.isIntersecting){
-  e.target.classList.add('act');
+  var idx=secs.indexOf(e.target);
+  secs.forEach(function(x,i){x.classList.toggle('act',i===idx);x.classList.toggle('past',i<idx);});
   links.forEach(function(l){l.classList.remove('on');});
   var a=map[e.target.id];if(a)a.classList.add('on');
  }
