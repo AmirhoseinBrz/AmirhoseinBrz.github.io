@@ -38,6 +38,20 @@ h2{margin:0 0 18px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-
 .copy p{margin:0}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .pill{display:inline-block;padding:5px 12px;border-radius:999px;background:#F4E9E4;color:#8E3F27;font-size:13px;font-weight:500}
+.items{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.items li{display:grid;grid-template-columns:190px 1fr;gap:20px;padding-top:16px;border-top:1px solid #E5E4DF}
+.items li:first-child{border-top:0;padding-top:0}
+.it{font-size:15px;font-weight:600;color:#161616;line-height:1.5}
+.id{margin:0;font-family:Literata,Georgia,serif;font-size:16px;line-height:1.65;color:#5F5F5F}
+.job{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+.jt{font-size:17px;font-weight:600;color:#161616}
+.jd{font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6E6E;white-space:nowrap}
+.bul{margin:20px 0 4px;padding:0 0 0 18px;display:flex;flex-direction:column;gap:10px;font-family:Literata,Georgia,serif;font-size:16px;line-height:1.6;color:#5F5F5F}
+.bul li::marker{color:#A34B30}
+.groups{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+.grp{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:baseline}
+.gl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E}
+.grp .pills{margin-top:0}
 footer{font-family:'JetBrains Mono',monospace;font-size:13px;color:#6E6E6E}
 /* Topographic background: one copy, sized per breakpoint in CSS (emulates preserveAspectRatio slice).
    Rotation/breathing animate whole <svg>/<div> boxes so they run on the compositor instead of repainting paths. */
@@ -60,6 +74,8 @@ footer{font-family:'JetBrains Mono',monospace;font-size:13px;color:#6E6E6E}
 @media (max-width:1023px){
 .wrap{display:block;padding:0 20px}
 .side{position:relative;height:auto;padding:150px 0 40px;padding-top:max(150px,calc(env(safe-area-inset-top) + 130px))}
+.job{flex-direction:column;gap:4px}
+.items li,.grp{grid-template-columns:1fr;gap:6px}
 h1{font-size:38px}.role{font-size:17px}.tag{font-size:17px}
 .nav{display:none}
 .links{margin-top:24px}.links a{padding:10px 0}
@@ -77,6 +93,7 @@ footer{padding:24px 0 max(40px,env(safe-area-inset-bottom));border-top:1px solid
 main{padding:0;gap:0}
 section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0;scroll-margin-top:0}
 #contact footer{margin-top:72px}
+
 .js section>*{transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .js section>:nth-child(2){transition-delay:.05s}.js section>:nth-child(3){transition-delay:.1s}
 .js section:not(.act)>*{opacity:0;transform:translateY(24px);transition-delay:0s!important}
@@ -134,6 +151,7 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
 <p class="tag rv" style="animation-delay:.45s">I build the backend side of products, and I like the parts of software most people never see.</p>
 <nav class="nav rv" style="animation-delay:.6s" aria-label="Sections">
 <a href="#about" class="nv on" aria-current="true"><span></span>About</a>
+<a href="#work" class="nv"><span></span>Work</a>
 <a href="#stack" class="nv"><span></span>Stack</a>
 <a href="#contact" class="nv"><span></span>Contact</a>
 </nav>
@@ -148,15 +166,34 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
 <section id="about" aria-labelledby="h-about">
 <h2 id="h-about">About</h2>
 <div class="copy">
-<p>I studied <b>computer engineering</b> at Islamic Azad University and wrote my first lines of code in 2020. In 2022 I built my <b>first backend service</b>, and I've been building backends with <b>Node.js</b> ever since.</p>
-<p>Somewhere along the way my work shifted from writing endpoints to <b>drawing boxes and arrows</b>: splitting a monolith into modules, designing APIs other teams depend on, and choosing the boring technology that won't wake anyone up at 3 a.m.</p>
+<p>I'm a backend engineer who takes <b>messy, unclear problems</b> and turns them into systems that are simple to run and easy to change. I design features <b>end to end</b>: the API contract, the data model and migrations, the tests, and the dashboards that show it works in production.</p>
+<p>My work has moved from writing endpoints to <b>drawing boxes and arrows</b>: splitting a monolith into modules, designing APIs other teams depend on, and choosing the boring technology that won't wake anyone up at 3 a.m.</p>
 <p>What I enjoy most is a hard problem with no obvious answer yet, and the learning that comes with solving it.</p>
 </div>
 </section>
+<section id="work" aria-labelledby="h-work">
+<h2 id="h-work">Work</h2>
+<div class="job"><span class="jt">Mobile device management platform</span><span class="jd">2023 — Present</span></div>
+<div class="copy"><p>Backend for a product that keeps <b>10,000+ work devices</b> monitored, secure and up to date. Design new features with the team, lead large refactors, and take on problems without a clear owner yet.</p></div>
+<ul class="bul">
+<li><b>Build and maintain</b> microservices that talk over gRPC, running in Docker on PostgreSQL and Prisma.</li>
+<li><b>Design</b> Protobuf contracts for new features, so services and devices agree before code is written.</li>
+<li><b>Connect</b> devices and internal services through NATS, designing the streams and consumers behind them.</li>
+<li><b>Plan and run</b> live database migrations on a system thousands of devices depend on.</li>
+<li><b>Write</b> unit, integration and end-to-end tests, and <b>monitor</b> production with Grafana.</li>
+</ul>
+<div class="pills"><span class="pill">NestJS</span><span class="pill">Microservices</span><span class="pill">gRPC</span><span class="pill">NATS</span><span class="pill">PostgreSQL</span><span class="pill">Prisma</span><span class="pill">Docker</span><span class="pill">Grafana</span></div>
+</section>
 <section id="stack" aria-labelledby="h-stack">
 <h2 id="h-stack">Stack</h2>
-<div class="copy"><p>The tools I reach for most often:</p></div>
-<div class="pills"><span class="pill">Node.js</span><span class="pill">TypeScript</span><span class="pill">NestJS</span><span class="pill">Express</span><span class="pill">MongoDB</span><span class="pill">React</span><span class="pill">Next.js</span></div>
+<div class="copy"><p>The tools I use every day:</p></div>
+<div class="groups">
+<div class="grp"><div class="gl">Backend</div><div class="pills"><span class="pill">TypeScript</span><span class="pill">Node.js</span><span class="pill">NestJS</span><span class="pill">gRPC &amp; Protobuf</span><span class="pill">NATS JetStream</span></div></div>
+<div class="grp"><div class="gl">Data</div><div class="pills"><span class="pill">PostgreSQL</span><span class="pill">Prisma</span></div></div>
+<div class="grp"><div class="gl">Ops</div><div class="pills"><span class="pill">Docker</span><span class="pill">Grafana</span></div></div>
+<div class="grp"><div class="gl">Testing</div><div class="pills"><span class="pill">Unit</span><span class="pill">Integration</span><span class="pill">E2E</span></div></div>
+<div class="grp"><div class="gl">Frontend</div><div class="pills"><span class="pill">React</span><span class="pill">Next.js</span></div></div>
+</div>
 </section>
 <section id="contact" aria-labelledby="h-contact">
 <h2 id="h-contact">Contact</h2>
